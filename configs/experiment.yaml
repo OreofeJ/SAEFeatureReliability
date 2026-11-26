@@ -1,0 +1,30 @@
+project:
+  name: project-02-sae-reliability
+  random_seed: 77
+
+model:
+  name: google/gemma-2-2b
+  dtype: float16
+  device: cuda
+
+sae:
+  release: gemma-2-2b-res-matryoshka-dc
+  sae_id: blocks.12.hook_resid_post
+  hook_name: blocks.12.hook_resid_post
+  input_dimension: 2304
+  feature_dimension: 32768
+
+experiment:
+  target_feature: 6897
+  control_feature: 44
+  steering_scale: 2.0
+
+data:
+  corpus_path: data/controlled_corpus.csv
+  behavioural_pairs_path: data/behavioural_pairs.csv
+
+outputs:
+  activation_data: results/activations.pt
+  feature_statistics: results/feature_statistics.csv
+  intervention_results: results/intervention_results.csv
+  statistical_results: results/statistical_results.csv
