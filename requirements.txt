@@ -1,1 +1,12 @@
-
+torch
+transformer-lens==4.4.1
+sae-lens==6.56.4
+transformers
+accelerate
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+pyyaml
+scikit-learn
